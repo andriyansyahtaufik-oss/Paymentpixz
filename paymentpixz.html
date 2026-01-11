@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment Gateway - Bayar dengan Mudah</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: #0c0c0c;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-image: url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            z-index: 1;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            background: linear-gradient(90deg, #00b894, #0984e3);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            color: #b2bec3;
+            max-width: 600px;
+            margin: 0 auto 20px;
+            line-height: 1.6;
+        }
+        
+        .payment-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+            justify-content: center;
+            width: 100%;
+        }
+        
+        .payment-card {
+            background: rgba(30, 30, 46, 0.85);
+            border-radius: 20px;
+            padding: 30px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .payment-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6);
+        }
+        
+        .payment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .payment-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 1.8rem;
+        }
+        
+        .dana-icon {
+            background: linear-gradient(135deg, #00b894, #00a085);
+        }
+        
+        .gopay-icon {
+            background: linear-gradient(135deg, #00a8ff, #0097e6);
+        }
+        
+        .ovo-icon {
+            background: linear-gradient(135deg, #9c88ff, #8c7ae6);
+        }
+        
+        .payment-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .payment-details {
+            margin-top: 20px;
+        }
+        
+        .payment-item {
+            margin-bottom: 20px;
+        }
+        
+        .payment-label {
+            display: block;
+            color: #b2bec3;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+        }
+        
+        .payment-value {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 15px 20px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        
+        .copy-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .instructions {
+            margin-top: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 4px solid #00b894;
+        }
+        
+        .instructions h3 {
+            color: #00b894;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .instructions ol {
+            padding-left: 20px;
+            color: #dfe6e9;
+            line-height: 1.8;
+        }
+        
+        .instructions li {
+            margin-bottom: 10px;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            text-align: center;
+            color: #b2bec3;
+            font-size: 0.9rem;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            width: 100%;
+        }
+        
+        .notification {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #00b894;
+            color: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: transform 0.4s, opacity 0.4s;
+            z-index: 1000;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .payment-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .payment-card {
+                max-width: 100%;
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .payment-value {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            .payment-title {
+                font-size: 1.5rem;
+            }
+            
+            .payment-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-wallet"></i> Payment Gateway</h1>
+            <p class="subtitle">Lakukan pembayaran dengan mudah menggunakan salah satu metode di bawah ini. Salin nomor yang tersedia dan transfer sesuai dengan jumlah yang harus dibayarkan.</p>
+        </header>
+        
+        <div class="payment-container">
+            <!-- Dana Card -->
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon dana-icon">
+                        <i class="fas fa-money-bill-wave"></i>
+                    </div>
+                    <h2 class="payment-title">DANA</h2>
+                </div>
+                
+                <div class="payment-details">
+                    <div class="payment-item">
+                        <span class="payment-label">Nomor Telepon DANA</span>
+                        <div class="payment-value">
+                            <span id="dana-number">085810250543</span>
+                            <button class="copy-btn" data-number="085810250543">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- GoPay Card -->
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon gopay-icon">
+                        <i class="fas fa-qrcode"></i>
+                    </div>
+                    <h2 class="payment-title">GoPay</h2>
+                </div>
+                
+                <div class="payment-details">
+                    <div class="payment-item">
+                        <span class="payment-label">Nomor Telepon GoPay</span>
+                        <div class="payment-value">
+                            <span id="gopay-number">083847155097</span>
+                            <button class="copy-btn" data-number="083847155097">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- OVO Card -->
+            <div class="payment-card">
+                <div class="payment-header">
+                    <div class="payment-icon ovo-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h2 class="payment-title">OVO</h2>
+                </div>
+                
+                <div class="payment-details">
+                    <div class="payment-item">
+                        <span class="payment-label">Nomor Telepon OVO</span>
+                        <div class="payment-value">
+                            <span id="ovo-number">085810250543</span>
+                            <button class="copy-btn" data-number="085810250543">
+                                <i class="far fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3>Petunjuk Pembayaran:</h3>
+            <ol>
+                <li>Pilih salah satu metode pembayaran di atas (DANA, GoPay, atau OVO).</li>
+                <li>Klik tombol salin di sebelah nomor untuk menyalin nomor tujuan pembayaran.</li>
+                <li>Buka aplikasi pembayaran yang sesuai di ponsel Anda.</li>
+                <li>Tempel nomor yang telah disalin dan masukkan jumlah pembayaran.</li>
+                <li>Verifikasi transaksi dan selesaikan pembayaran.</li>
+                <li>Simpan bukti pembayaran untuk konfirmasi.</li>
+            </ol>
+        </div>
+        
+        <div class="footer">
+            <p>&copy; 2023 Payment Gateway. Pastikan nomor tujuan pembayaran sudah benar sebelum melakukan transaksi.</p>
+            <p>Jika mengalami kendala, hubungi customer service kami.</p>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        Nomor berhasil disalin ke clipboard!
+    </div>
+
+    <script>
+        // Fungsi untuk menyalin nomor ke clipboard
+        document.querySelectorAll('.copy-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const number = this.getAttribute('data-number');
+                copyToClipboard(number);
+                
+                // Tampilkan notifikasi
+                const notification = document.getElementById('notification');
+                notification.classList.add('show');
+                
+                // Sembunyikan notifikasi setelah 3 detik
+                setTimeout(() => {
+                    notification.classList.remove('show');
+                }, 3000);
+            });
+        });
+        
+        // Fungsi untuk menyalin teks ke clipboard
+        function copyToClipboard(text) {
+            // Buat elemen textarea sementara
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            document.body.appendChild(textarea);
+            
+            // Pilih dan salin teks
+            textarea.select();
+            document.execCommand('copy');
+            
+            // Hapus elemen textarea
+            document.body.removeChild(textarea);
+        }
+        
+        // Efek visual saat halaman dimuat
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.payment-card');
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'opacity 0.5s, transform 0.5s';
+                    
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                }, index * 200);
+            });
+        });
+    </script>
+</body>
+</html>
